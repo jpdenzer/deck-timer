@@ -48,6 +48,10 @@ A distraction-free presentation timer for Android. Put the phone on the podium, 
 - Deck Timer does not run a background service. If you leave the app, the time stays correct, but vibration cues may be late or missing until you return.
 - With overtime off, the timer stops at 00:00. **+1 min** starts it again.
 
+## Download
+
+Get the APK from the [latest release](https://github.com/jpdenzer/deck-timer/releases/latest) and open it on your phone (Android 8.0 or later). Android will ask you to allow installs from your browser or file manager.
+
 ## Build and install
 
 You need:
@@ -91,3 +95,7 @@ app/src/main/java/com/decktimer/app/
 ```
 
 `TimerViewModel` stores the moment the timer reaches zero, on the `SystemClock.elapsedRealtime()` clock. A coroutine wakes once per displayed second and recalculates the remaining time from that moment, so errors never add up.
+
+## License
+
+[MIT](LICENSE)
