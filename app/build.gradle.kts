@@ -1,6 +1,7 @@
 import com.android.build.api.variant.impl.VariantOutputImpl
 import java.text.SimpleDateFormat
 import java.util.Date
+import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.application)
@@ -17,16 +18,38 @@ android {
         minSdk = 26
         targetSdk = 35
         // Raise both with every update, and describe the update in CHANGELOG.md.
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "1.1.1"
+    }
+
+    // The release key lives outside the repository. Point to its properties file with
+    // -PdeckTimerSigningProps=/path/to.properties, or use the default location below.
+    // Without one, assembleRelease still works but produces an unsigned APK.
+    val signingPropsFile = file(
+        findProperty("deckTimerSigningProps") as String?
+            ?: "${System.getProperty("user.home")}/.android-release/deck-timer.properties",
+    )
+    val releaseSigning = if (signingPropsFile.isFile) {
+        val props = Properties().apply { signingPropsFile.inputStream().use { load(it) } }
+        signingConfigs.create("release") {
+            storeFile = file(props.getProperty("storeFile"))
+            storePassword = props.getProperty("storePassword")
+            keyAlias = props.getProperty("keyAlias")
+            keyPassword = props.getProperty("keyPassword")
+        }
+    } else {
+        null
     }
 
     buildTypes {
         debug {
-            // Every debug build is identifiable, e.g. 1.1.0-test.1209.1530 (MMdd.HHmm).
+            // Installs next to the released app, which is signed with a different key.
+            applicationIdSuffix = ".debug"
+            // Every debug build is identifiable, e.g. 1.1.1-test.1209.1530 (MMdd.HHmm).
             versionNameSuffix = "-test." + SimpleDateFormat("MMdd.HHmm").format(Date())
         }
         release {
+            signingConfig = releaseSigning
             // R8 matters here: it strips the unused part of material-icons-extended.
             isMinifyEnabled = true
             isShrinkResources = true
@@ -50,7 +73,7 @@ android {
     }
 }
 
-// Name APKs after their version, e.g. deck-timer-1.1.0-test.1209.1530.apk.
+// Name APKs after their version, e.g. deck-timer-1.1.1.apk.
 androidComponents {
     onVariants { variant ->
         variant.outputs.forEach { output ->

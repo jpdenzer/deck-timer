@@ -6,9 +6,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -67,14 +69,16 @@ fun TimeOfDayClock(style: CornerClock, color: Color, modifier: Modifier = Modifi
 @Composable
 private fun currentMinute(): State<LocalTime> {
     val lifecycle = LocalLifecycleOwner.current.lifecycle
-    return produceState(LocalTime.now(), lifecycle) {
+    val time = remember { mutableStateOf(LocalTime.now()) }
+    LaunchedEffect(lifecycle) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
             while (true) {
-                value = LocalTime.now()
+                time.value = LocalTime.now()
                 delay(MINUTE_MILLIS - System.currentTimeMillis() % MINUTE_MILLIS)
             }
         }
     }
+    return time
 }
 
 /** No second hand: constant motion in the corner would compete with the countdown. */

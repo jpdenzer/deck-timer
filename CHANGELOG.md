@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1 (2026-12-09)
+
+- First release signed with a permanent key, so later versions can update it in place. Uninstall the 1.1.0 test build before installing it.
+- The download shrank from 16 MB to 1 MB.
+- Debug builds now install next to the released app, as "Deck Timer Test".
+
 ## 1.1.0 (2026-12-09)
 
 - Added an optional time-of-day clock in the top-right corner of the timer: off, analog or digital.

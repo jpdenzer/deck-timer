@@ -46,11 +46,20 @@ A distraction-free presentation timer for Android. Put the phone on the podium, 
 
 - On short talks the warnings adapt: a yellow time that is not shorter than the talk is ignored, and red covers at most the second half.
 - Deck Timer does not run a background service. If you leave the app, the time stays correct, but vibration cues may be late or missing until you return.
+- The first time you start a talk, Android may show a "Viewing full screen" card over the timer. Tap **Got it** once, before you are on stage.
 - With overtime off, the timer stops at 00:00. **+1 min** starts it again.
 
 ## Download
 
 Get the APK from the [latest release](https://github.com/jpdenzer/deck-timer/releases/latest) and open it on your phone (Android 8.0 or later). Android will ask you to allow installs from your browser or file manager.
+
+If you have the 1.1.0 test build, uninstall it first: it was signed with a different key.
+
+Releases from 1.1.1 on are signed with this certificate. To check a download, run `apksigner verify --print-certs deck-timer-*.apk`.
+
+```
+SHA-256: E8:01:4B:5C:3A:72:9F:AB:6C:A0:32:2F:48:E7:33:68:D5:6C:AA:49:5F:0F:37:7A:6D:99:C9:CD:1E:96:22:9A
+```
 
 ## Build and install
 
@@ -70,14 +79,16 @@ To install a built APK yourself:
 adb install -r app/build/outputs/apk/debug/deck-timer-*.apk
 ```
 
-`./gradlew assembleRelease` produces a minified but **unsigned** APK. Add your own signing configuration before distributing it.
+Debug builds install as **Deck Timer Test**, next to the released app.
+
+`./gradlew assembleRelease` produces a minified APK. It is unsigned unless a signing properties file is available (see `app/build.gradle.kts`). The release key is never stored in this repository.
 
 Requires Android 8.0 (API 26) or later. The only permission is `VIBRATE`.
 
 ## Versions
 
-Debug builds carry the version being worked on plus the time they were built, for example `1.1.0-test.1209.1530` for December 9 at 15:30. You can see it:
-- in the APK name: `deck-timer-1.1.0-test.1209.1530.apk`
+Debug builds carry the version being worked on plus the time they were built, for example `1.1.1-test.1209.1530` for December 9 at 15:30. You can see it:
+- in the APK name: `deck-timer-1.1.1-test.1209.1530.apk`, or `deck-timer-1.1.1.apk` for a release
 - in the app, at the bottom of the setup screen
 - in Android's App info for Deck Timer
 
