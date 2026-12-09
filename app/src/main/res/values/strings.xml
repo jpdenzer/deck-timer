@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Deck Timer</string>
+
+    <!-- Setup: duration -->
+    <string name="setup_length">Talk length</string>
+    <string name="preset_minutes">%1$dm</string>
+    <string name="preset_lightning">%1$dm Lightning</string>
+    <string name="preset_custom">Custom</string>
+    <string name="start">Start</string>
+
+    <!-- Setup: custom duration dialog -->
+    <string name="custom_title">Custom length</string>
+    <string name="custom_minutes">Minutes</string>
+    <string name="custom_seconds">Seconds</string>
+    <string name="custom_set">Set</string>
+    <string name="cancel">Cancel</string>
+
+    <!-- Setup: warnings -->
+    <string name="setup_warnings">Warnings</string>
+    <string name="warning_percent" formatted="false">Yellow at % left</string>
+    <string name="warning_time">Yellow at time left</string>
+    <string name="critical_time">Red at time left</string>
+    <string name="percent_value">%1$d%%</string>
+    <string name="threshold_off">Off</string>
+    <string name="decrease">Decrease: %1$s</string>
+    <string name="increase">Increase: %1$s</string>
+    <string name="warning_summary">For this talk: yellow at %1$s, red at %2$s. Yellow uses whichever setting comes first.</string>
+    <string name="warning_summary_red_only">For this talk: red at %1$s, no yellow warning.</string>
+    <string name="warning_summary_yellow_only">For this talk: yellow at %1$s, no red warning. Yellow uses whichever setting comes first.</string>
+    <string name="warning_summary_none">For this talk: no warnings before time is up.</string>
+
+    <!-- Setup: options -->
+    <string name="setup_options">Options</string>
+    <string name="option_overtime">Count overtime</string>
+    <string name="option_overtime_detail">Keep counting up after 00:00</string>
+    <string name="option_haptics">Haptic cues</string>
+    <string name="option_haptics_detail">Vibrate at yellow, red and 00:00</string>
+    <string name="option_black">True black</string>
+    <string name="option_black_detail">Black background with colored digits, for OLED screens and dark rooms</string>
+    <string name="option_clock">Corner clock</string>
+    <string name="option_clock_detail">Show the time of day at the top right during a talk</string>
+    <string name="clock_off">Off</string>
+    <string name="clock_analog">Analog</string>
+    <string name="clock_digital">Digital</string>
+    <string name="version">Version %1$s</string>
+
+    <!-- Timer -->
+    <string name="pause">Pause</string>
+    <string name="resume">Resume</string>
+    <string name="reset">Reset</string>
+    <string name="add_minute">+1 min</string>
+    <string name="add_minute_description">Add one minute</string>
+    <string name="hold_to_reset">Hold to reset</string>
+    <string name="status_paused">Paused</string>
+    <string name="status_warning">Wrap up</string>
+    <string name="status_critical">Finish now</string>
+    <string name="status_overtime">Overtime</string>
+    <string name="status_finished">Time is up</string>
+    <string name="remaining_description">%1$s remaining</string>
+    <string name="overtime_description">%1$s over time</string>
+    <string name="clock_description">Current time %1$s</string>
+    <string name="progress_description">Time elapsed</string>
+</resources>
