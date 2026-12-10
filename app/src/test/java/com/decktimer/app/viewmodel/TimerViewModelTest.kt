@@ -59,7 +59,8 @@ class TimerViewModelTest {
         runCurrent()
     }
 
-    private val TimerViewModel.text get() = timer.value.displayText
+    private val TimerViewModel.text get() = timer.value.displayText(countUp = false)
+    private val TimerViewModel.countUpText get() = timer.value.displayText(countUp = true)
     private val TimerViewModel.phase get() = timer.value.phase
     private val TimerViewModel.runState get() = timer.value.runState
 
@@ -165,6 +166,46 @@ class TimerViewModelTest {
             vm.start()
             advance(301_000)
             assertEquals(emptyList<PacingPhase>(), cues)
+        }
+
+    @Test
+    fun `counting up shows elapsed time and carries on past the end`() = timerTest { vm ->
+        vm.start()
+        advance(0)
+        assertEquals("00:00", vm.countUpText)
+        advance(999)
+        assertEquals("00:00", vm.countUpText)
+        advance(1)
+        assertEquals("00:01", vm.countUpText)
+        advance(179_000)
+        assertEquals("03:00", vm.countUpText)
+        assertEquals(PacingPhase.WARNING, vm.phase)
+        advance(120_000)
+        assertEquals("05:00", vm.countUpText)
+        assertEquals(PacingPhase.OVERTIME, vm.phase)
+        advance(10_000)
+        assertEquals("05:10", vm.countUpText)
+    }
+
+    @Test
+    fun `counting up, an added minute or a pause leaves elapsed time alone`() = timerTest { vm ->
+        vm.start()
+        advance(310_500)
+        vm.addMinute()
+        assertEquals("05:10", vm.countUpText)
+        vm.pause()
+        advance(60_000)
+        assertEquals("05:10", vm.countUpText)
+        assertEquals("00:50", vm.text)
+    }
+
+    @Test
+    fun `counting up stops at the talk length when overtime is off`() =
+        timerTest(TimerSettings(durationSeconds = 60, countOvertime = false)) { vm ->
+            vm.start()
+            advance(90_000)
+            assertEquals("01:00", vm.countUpText)
+            assertEquals(RunState.FINISHED, vm.runState)
         }
 
     @Test

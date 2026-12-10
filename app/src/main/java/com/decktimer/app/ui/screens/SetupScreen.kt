@@ -207,6 +207,12 @@ private fun OptionSection(
 ) {
     SectionHeader(stringResource(R.string.setup_options))
     SwitchRow(
+        title = stringResource(R.string.option_count_up),
+        detail = stringResource(R.string.option_count_up_detail),
+        checked = settings.countUp,
+        onCheckedChange = { value -> onSettingsChange { it.copy(countUp = value) } },
+    )
+    SwitchRow(
         title = stringResource(R.string.option_overtime),
         detail = stringResource(R.string.option_overtime_detail),
         checked = settings.countOvertime,

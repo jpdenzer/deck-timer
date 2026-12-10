@@ -61,6 +61,7 @@ private const val HINT_MILLIS = 2500L
 fun TimerScreen(
     timer: TimerState,
     trueBlack: Boolean,
+    countUp: Boolean,
     cornerClock: CornerClock,
     onPause: () -> Unit,
     onResume: () -> Unit,
@@ -102,9 +103,9 @@ fun TimerScreen(
                 // Equal weights on both sides keep the status centered, with or without a clock.
                 Spacer(Modifier.weight(1f))
                 Text(
-                    text = if (showHint) stringResource(R.string.hold_to_reset) else statusText(timer),
+                    text = if (showHint) stringResource(R.string.hold_to_reset) else statusText(timer, countUp),
                     color = content,
-                    style = MaterialTheme.typography.titleLarge,
+                    style = MaterialTheme.typography.titleLarge.copy(fontFeatureSettings = "tnum"),
                     fontWeight = FontWeight.Bold,
                 )
                 Box(Modifier.weight(1f), contentAlignment = Alignment.TopEnd) {
@@ -112,12 +113,14 @@ fun TimerScreen(
                 }
             }
             CountdownText(
-                text = timer.displayText,
+                text = timer.displayText(countUp),
                 color = { content },
-                description = stringResource(
-                    if (timer.isOvertime) R.string.overtime_description else R.string.remaining_description,
-                    formatClock(timer.displaySeconds),
-                ),
+                description = when {
+                    countUp -> stringResource(R.string.elapsed_description, formatClock(timer.elapsedSeconds))
+                    timer.isOvertime ->
+                        stringResource(R.string.overtime_description, formatClock(timer.displaySeconds))
+                    else -> stringResource(R.string.remaining_description, formatClock(timer.displaySeconds))
+                },
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth(),
@@ -143,14 +146,19 @@ fun TimerScreen(
 
 /** Says in words what the color says, for color-blind speakers. Empty while all is well. */
 @Composable
-private fun statusText(timer: TimerState): String = when {
+private fun statusText(timer: TimerState, countUp: Boolean): String = when {
     timer.runState == RunState.PAUSED -> stringResource(R.string.status_paused)
     timer.runState == RunState.FINISHED -> stringResource(R.string.status_finished)
     else -> when (timer.phase) {
         PacingPhase.NORMAL -> ""
         PacingPhase.WARNING -> stringResource(R.string.status_warning)
         PacingPhase.CRITICAL -> stringResource(R.string.status_critical)
-        PacingPhase.OVERTIME -> stringResource(R.string.status_overtime)
+        // Counting up, the main clock does not show how far over the talk is, so say it here.
+        PacingPhase.OVERTIME -> if (countUp) {
+            stringResource(R.string.status_overtime_amount, formatClock(timer.displaySeconds))
+        } else {
+            stringResource(R.string.status_overtime)
+        }
     }
 }
 
@@ -229,6 +237,7 @@ private fun TimerScreenPreview() {
         TimerScreen(
             timer = TimerState(RunState.RUNNING, 900_000, 107_000, PacingPhase.WARNING),
             trueBlack = false,
+            countUp = false,
             cornerClock = CornerClock.ANALOG,
             onPause = {},
             onResume = {},

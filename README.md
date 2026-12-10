@@ -28,12 +28,13 @@ A distraction-free presentation timer for Android. Put the phone on the podium, 
 | Normal | From the start | White on charcoal | Green on black |
 | Wrap up | 20% or 2:00 left, whichever comes first | Black on amber | Amber on black |
 | Finish now | 0:30 left | White on red | Red on black |
-| Overtime | After 00:00 | Alternates white on red and red on black, with a `+` | Alternates red and white on black, with a `+` |
+| Overtime | After time is up | Alternates white on red and red on black, with a `+` | Alternates red and white on black, with a `+` |
 
 **Setup**
 - Presets for 5 (lightning), 15, 20, 30, 45 and 60 minutes, plus a custom length in minutes and seconds.
 - Adjustable yellow and red warnings. Each can be turned off.
 - Optional time-of-day clock in the top-right corner of the timer, analog or digital. Off by default.
+- Count down to show the time left, or count up to show the time elapsed. Colors and vibrations follow the time left either way.
 - Count overtime, haptic cues and true black can be switched on or off. Settings are remembered.
 
 **Safe on stage**
@@ -47,7 +48,8 @@ A distraction-free presentation timer for Android. Put the phone on the podium, 
 - On short talks the warnings adapt: a yellow time that is not shorter than the talk is ignored, and red covers at most the second half.
 - Deck Timer does not run a background service. If you leave the app, the time stays correct, but vibration cues may be late or missing until you return.
 - The first time you start a talk, Android may show a "Viewing full screen" card over the timer. Tap **Got it** once, before you are on stage.
-- With overtime off, the timer stops at 00:00. **+1 min** starts it again.
+- Counting up, the clock simply carries on past the end of the talk, and the line above it shows how far over you are.
+- With overtime off, the timer stops when time is up. **+1 min** starts it again.
 
 ## Download
 

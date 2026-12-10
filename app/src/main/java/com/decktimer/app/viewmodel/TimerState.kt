@@ -25,7 +25,7 @@ data class TimerState(
     val isOvertime: Boolean get() = phase == PacingPhase.OVERTIME && runState != RunState.FINISHED
 
     /**
-     * Whole seconds to display: remaining before zero, elapsed overtime after it. Remaining time
+     * Whole seconds from the end of the talk: remaining before zero, elapsed overtime after it. Remaining time
      * rounds up, so 00:00 appears exactly when time runs out.
      */
     val displaySeconds: Int
@@ -35,8 +35,22 @@ data class TimerState(
             (-remainingMillis / 1000).toInt()
         }
 
-    val displayText: String
-        get() = (if (isOvertime) "+" else "") + formatClock(displaySeconds)
+    /**
+     * Whole seconds since the start, without pauses. Derived from [displaySeconds] so that counting
+     * up and down change on the same beat.
+     */
+    val elapsedSeconds: Int
+        get() = (totalMillis / 1000).toInt() + if (remainingMillis > 0) -displaySeconds else displaySeconds
+
+    /**
+     * The main clock. Counting down, it shows the time left and then the overtime with a plus.
+     * Counting up, it shows the time elapsed and simply carries on past the end of the talk.
+     */
+    fun displayText(countUp: Boolean): String = when {
+        countUp -> formatClock(elapsedSeconds)
+        isOvertime -> "+" + formatClock(displaySeconds)
+        else -> formatClock(displaySeconds)
+    }
 
     /** Elapsed share of the talk, from 0 to 1. */
     val progress: Float

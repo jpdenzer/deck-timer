@@ -17,6 +17,8 @@ data class TimerSettings(
     val warningPercent: Int = 20,
     val warningSeconds: Int = 2 * 60,
     val criticalSeconds: Int = 30,
+    /** Shows the time elapsed instead of the time left. Warnings still follow the time left. */
+    val countUp: Boolean = false,
     val countOvertime: Boolean = true,
     val hapticCues: Boolean = true,
     val trueBlack: Boolean = false,
@@ -57,6 +59,7 @@ class PreferencesSettingsStore(context: Context) : SettingsStore {
             warningPercent = prefs.getInt(WARNING_PERCENT, defaults.warningPercent),
             warningSeconds = prefs.getInt(WARNING_SECONDS, defaults.warningSeconds),
             criticalSeconds = prefs.getInt(CRITICAL_SECONDS, defaults.criticalSeconds),
+            countUp = prefs.getBoolean(COUNT_UP, defaults.countUp),
             countOvertime = prefs.getBoolean(OVERTIME, defaults.countOvertime),
             hapticCues = prefs.getBoolean(HAPTICS, defaults.hapticCues),
             trueBlack = prefs.getBoolean(TRUE_BLACK, defaults.trueBlack),
@@ -71,6 +74,7 @@ class PreferencesSettingsStore(context: Context) : SettingsStore {
         putInt(WARNING_PERCENT, settings.warningPercent)
         putInt(WARNING_SECONDS, settings.warningSeconds)
         putInt(CRITICAL_SECONDS, settings.criticalSeconds)
+        putBoolean(COUNT_UP, settings.countUp)
         putBoolean(OVERTIME, settings.countOvertime)
         putBoolean(HAPTICS, settings.hapticCues)
         putBoolean(TRUE_BLACK, settings.trueBlack)
@@ -82,6 +86,7 @@ class PreferencesSettingsStore(context: Context) : SettingsStore {
         const val WARNING_PERCENT = "warning_percent"
         const val WARNING_SECONDS = "warning_seconds"
         const val CRITICAL_SECONDS = "critical_seconds"
+        const val COUNT_UP = "count_up"
         const val OVERTIME = "count_overtime"
         const val HAPTICS = "haptic_cues"
         const val TRUE_BLACK = "true_black"

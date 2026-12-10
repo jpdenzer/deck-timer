@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0 (2026-12-09)
+
+- Added a "Count up" option that shows the time elapsed instead of the time left. Colors and vibrations still follow the time left.
+
 ## 1.1.1 (2026-12-09)
 
 - First release signed with a permanent key, so later versions can update it in place. Uninstall the 1.1.0 test build before installing it.

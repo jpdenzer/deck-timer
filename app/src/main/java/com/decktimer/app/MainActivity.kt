@@ -49,6 +49,7 @@ class MainActivity : ComponentActivity() {
                     TimerScreen(
                         timer = timer,
                         trueBlack = settings.trueBlack,
+                        countUp = settings.countUp,
                         cornerClock = settings.cornerClock,
                         onPause = viewModel::pause,
                         onResume = viewModel::resume,
