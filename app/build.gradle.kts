@@ -18,8 +18,8 @@ android {
         minSdk = 26
         targetSdk = 35
         // Raise both with every update, and describe the update in CHANGELOG.md.
-        versionCode = 4
-        versionName = "1.2.0"
+        versionCode = 5
+        versionName = "1.3.0"
     }
 
     // The release key lives outside the repository. Point to its properties file with

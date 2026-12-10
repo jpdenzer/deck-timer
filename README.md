@@ -91,7 +91,7 @@ Requires Android 8.0 (API 26) or later. The only permission is `VIBRATE`.
 
 Debug builds carry the version being worked on plus the time they were built, for example `1.1.1-test.1209.1530` for December 9 at 15:30. You can see it:
 - in the APK name: `deck-timer-1.1.1-test.1209.1530.apk`, or `deck-timer-1.1.1.apk` for a release
-- in the app, at the bottom of the setup screen
+- in the app, at the bottom of the setup screen and under **About Deck Timer**
 - in Android's App info for Deck Timer
 
 [CHANGELOG.md](CHANGELOG.md) lists what each version changed. With every update, raise `versionCode` and `versionName` in `app/build.gradle.kts` and add an entry there.
@@ -108,6 +108,10 @@ app/src/main/java/com/decktimer/app/
 ```
 
 `TimerViewModel` stores the moment the timer reaches zero, on the `SystemClock.elapsedRealtime()` clock. A coroutine wakes once per displayed second and recalculates the remaining time from that moment, so errors never add up.
+
+## Credits
+
+Created by [Juan Denzer](https://github.com/jpdenzer). Developed using [Claude Code](https://claude.com/claude-code), Anthropic's AI coding tool.
 
 ## License
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0 (2026-12-09)
+
+- Added "About Deck Timer" at the bottom of the setup screen, with credits, the version, the license and a link to the source code.
+
 ## 1.2.0 (2026-12-09)
 
 - Added a "Count up" option that shows the time elapsed instead of the time left. Colors and vibrations still follow the time left.
